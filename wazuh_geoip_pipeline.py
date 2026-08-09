@@ -297,6 +297,18 @@ def main():
         json.dump(new_pipeline, f, indent=2, ensure_ascii=False)
     print(f"\n[OK] Pipeline generado guardado en: {out_path.resolve()}")
 
+    # Archivo adicional en sintaxis de Dev Tools de Wazuh/OpenSearch, listo
+    # para copiar y pegar directo en la consola (PUT + body en una sola pieza).
+    devtools_path = out_path.with_suffix(".devtools.txt")
+    devtools_body = json.dumps(new_pipeline, indent=2, ensure_ascii=False)
+    devtools_text = f"PUT _ingest/pipeline/{args.pipeline_id}\n{devtools_body}\n"
+    with open(devtools_path, "w", encoding="utf-8") as f:
+        f.write(devtools_text)
+    print(f"[OK] Request para Dev Tools guardado en: {devtools_path.resolve()}")
+    print("\n----- COPIAR DESDE AQUÍ PARA DEV TOOLS -----")
+    print(devtools_text)
+    print("----- HASTA AQUÍ -----")
+
     if args.mode == "generate":
         print("[INFO] Modo generate: no se aplicó nada en Wazuh.")
         return
