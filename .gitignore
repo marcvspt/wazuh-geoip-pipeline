@@ -1,0 +1,24 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Bytecode / cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Credenciales / secretos
+.env
+
+# Salidas generadas por el script (no versionar resultados locales)
+pipeline_generado.json
+pipeline_nuevo.json
+*_generado.json
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store

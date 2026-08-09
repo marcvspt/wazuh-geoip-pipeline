@@ -1,0 +1,4 @@
+[
+  {"priority": "data.original_srcip", "fallback": "data.srcip"},
+  {"priority": "data.original_srccountry", "fallback": "data.srccountry"}
+]
